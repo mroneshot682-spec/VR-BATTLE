@@ -1,1 +1,31 @@
-.github/workflows/
+
+name: Build VR BATTLE APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: firebelley/godot-export@v6
+        with:
+          godot_version: 4.3.0
+          export_type: debug
+          export_template_release: false
+          relative_project_path: ./
+          archive_output: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VR-BATTLE-APK
+          path: ./**/*.apk
